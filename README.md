@@ -35,3 +35,9 @@ npm run dev
 ```
 
 The frontend runs at `http://localhost:5173` open that in a browser to use the app.
+
+## AI use
+
+I used Gemini to brainstorm the ideas behind the formulas for calculating the LHC loading,
+the hospital premium, and the extras premium, before I implemented that logic myself. I also
+used Claude to add test cases that verify the logic and functionality of the code.
