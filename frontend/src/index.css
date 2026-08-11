@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -9,6 +9,8 @@
 
 body {
   margin: 0;
+  color: #1a1a1a;
+  background: #fff;
 }
 
 #root {

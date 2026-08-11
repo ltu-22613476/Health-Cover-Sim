@@ -33,7 +33,8 @@ export default function QuoteListPage() {
 			{quotes.length === 0 ? (
 				<p>No quotes yet. Create one to get started.</p>
 			) : (
-				<table className="quote-table">
+				<div className="table-wrap">
+      <table className="quote-table">
 					<thead>
 						<tr>
 							<th>Customer</th>
@@ -64,6 +65,7 @@ export default function QuoteListPage() {
 						))}
 					</tbody>
 				</table>
+      </div>
 			)}
 		</div>
 	);
