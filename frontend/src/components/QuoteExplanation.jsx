@@ -20,16 +20,16 @@ export default function QuoteExplanation({ record }) {
 				<tbody>
 					<tr>
 						<td>Hospital premium</td>
-						<td>${quote.hospitalTotal.toFixed(2)}</td>
+						<td className="num">${quote.hospitalTotal.toFixed(2)}</td>
 					</tr>
 					<tr>
 						<td>Extras premium</td>
-						<td>${quote.extrasTotal.toFixed(2)}</td>
+						<td className="num">${quote.extrasTotal.toFixed(2)}</td>
 					</tr>
 					{record.coverType === "Family" && (
 						<tr>
 							<td>Family upgrade fee</td>
-							<td>${quote.familyFee.toFixed(2)}</td>
+							<td className="num">${quote.familyFee.toFixed(2)}</td>
 						</tr>
 					)}
 				</tbody>
@@ -46,6 +46,7 @@ export default function QuoteExplanation({ record }) {
 			</ul>
 
 			<h3>Estimate</h3>
+      <div className="estimate-grid">
 			<p>
 				<strong>Monthly premium:</strong> ${quote.monthlyPremium.toFixed(2)}
 			</p>
@@ -64,7 +65,8 @@ export default function QuoteExplanation({ record }) {
 				</p>
 			)}
 
-			<h3>How this was calculated</h3>
+			</div>
+      <h3>How this was calculated</h3>
 			<p>
 				{record.coverType} cover for {quote.applicants.length} adult
 				{quote.applicants.length > 1 ? "s" : ""}. Each adult's hospital premium is

@@ -34,7 +34,9 @@ export default function QuoteDetailPage() {
 					<Link className="button" to={`/quotes/${id}/edit`}>
 						Edit
 					</Link>{" "}
-					<button onClick={handleDelete}>Delete</button>
+					<button className="button-danger" onClick={handleDelete}>
+              Delete
+            </button>
 				</div>
 			</div>
 			{record.notes && (

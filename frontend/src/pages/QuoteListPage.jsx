@@ -53,10 +53,12 @@ export default function QuoteListPage() {
 								<td>{q.coverType}</td>
 								<td>{q.hospitalCover}</td>
 								<td>{q.extrasCover}</td>
-								<td>${q.quote.monthlyPremium.toFixed(2)}</td>
+								<td className="num">${q.quote.monthlyPremium.toFixed(2)}</td>
 								<td>
 									<Link to={`/quotes/${q.id}/edit`}>Edit</Link>{" "}
-									<button onClick={() => handleDelete(q.id)}>Delete</button>
+									<button className="button-danger" onClick={() => handleDelete(q.id)}>
+                    Delete
+                  </button>
 								</td>
 							</tr>
 						))}
