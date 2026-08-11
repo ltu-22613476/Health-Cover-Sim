@@ -42,6 +42,29 @@ test("age <= 30 with no prior cover applies no loading", () => {
 	assert.equal(result.applicants[0].hospitalPrice, 220);
 });
 
+test("age exactly 30 is the boundary: still 0% loading, age 31 is not", () => {
+	const at30 = calculateQuote({
+		coverType: "Single",
+		applicant1Age: 30,
+		applicant1CoverHistory: "No",
+		hospitalCover: "Basic",
+		extrasCover: "None",
+		paymentFrequency: "Monthly",
+		annualDiscount: 0,
+	});
+	const at31 = calculateQuote({
+		coverType: "Single",
+		applicant1Age: 31,
+		applicant1CoverHistory: "No",
+		hospitalCover: "Basic",
+		extrasCover: "None",
+		paymentFrequency: "Monthly",
+		annualDiscount: 0,
+	});
+	assert.equal(at30.applicants[0].loadingPercent, 0);
+	assert.equal(at31.applicants[0].loadingPercent, 2);
+});
+
 test("hospital cover None means no loading regardless of history", () => {
 	const result = calculateQuote({
 		coverType: "Single",
